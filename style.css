@@ -1,0 +1,99 @@
+/* Mise en page façon CV LaTeX (moderncv, style classique) : fond blanc, encre noire,
+   une seule couleur d'accent (bleu marine), police Computer Modern Unicode Sans (licence SIL OFL, voir fonts/OFL-CMU.txt).
+   Colonne de gauche pour les dates et les intitulés, colonne de droite pour le contenu ; une seule colonne sur téléphone. */
+
+@font-face { font-family: "CMU Sans Serif"; src: url("fonts/cmu-sans-serif-500-roman.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Sans Serif"; src: url("fonts/cmu-sans-serif-500-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Sans Serif"; src: url("fonts/cmu-sans-serif-700-roman.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #111;
+  --ink-2: #555;
+  --accent: #1f3a5f;
+  --rule: #c9ced6;
+  --left: 8.5rem;
+  --gap: 1.25rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font-family: "CMU Sans Serif", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5; font-kerning: normal;
+}
+.masthead, main, footer { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* En-tête */
+.masthead { padding-top: 3rem; padding-bottom: 1.25rem; }
+.kicker { text-wrap: balance; margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--ink-2); }
+.kicker a { color: var(--accent) !important; text-decoration: underline !important; text-underline-offset: 0.15em; }
+h1 { margin: 0 0 0.5rem; font-size: 2.6rem; line-height: 1.1; font-weight: 400; color: var(--ink); letter-spacing: -0.005em; }
+.lead { margin: 0 0 1rem; max-width: 40em; font-size: 1.05rem; font-style: italic; color: var(--ink-2); }
+nav { display: flex; flex-wrap: wrap; padding-top: 0.75rem; border-top: 1px solid var(--accent); font-size: 0.95rem; }
+nav a { color: var(--accent); text-decoration: none; padding: 0.15rem 0.75rem; border-left: 1px solid var(--rule); }
+nav a:first-child { padding-left: 0; border-left: 0; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Sections : intitulé précédé d'une barre marine dans la colonne de gauche */
+section { padding: 1.5rem 0 0.5rem; }
+h2 {
+  display: grid; grid-template-columns: var(--left) 1fr; column-gap: var(--gap); align-items: center;
+  margin: 0 0 0.9rem; font-size: 1.4rem; line-height: 1.2; font-weight: 400; color: var(--accent);
+}
+h2 .num { display: block; align-self: start; margin-top: 0.62rem; height: 0; border-top: 0.5rem solid var(--accent); font-size: 0; color: transparent; }
+section > :not(h2):not(.timeline):not(.skills) { margin-left: calc(var(--left) + var(--gap)); }
+.intro { margin-top: 0; color: var(--ink-2); }
+p { margin: 0 0 0.8rem; }
+main a, .links a { color: var(--accent); text-underline-offset: 0.15em; }
+
+/* Projets */
+.project { margin-top: 1.1rem; margin-bottom: 1.1rem; }
+.project h3 { margin: 0 0 0.15rem; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.tag { margin-left: 0.5rem; font-size: 0.8rem; font-weight: 400; font-style: italic; color: var(--ink-2); white-space: nowrap; }
+.meta { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--ink-2); }
+
+/* Parcours : dates à droite dans la colonne de gauche */
+.timeline { display: grid; grid-template-columns: var(--left) 1fr; gap: 0.55rem var(--gap); margin: 0; }
+.timeline dt { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.timeline dd { margin: 0; }
+
+/* Compétences : intitulé à droite dans la colonne de gauche */
+.skills { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.skills th { width: calc(var(--left) + var(--gap)); padding: 0.35rem var(--gap) 0.35rem 0; text-align: right; vertical-align: top; font-weight: 400; color: var(--ink-2); }
+.skills td { padding: 0.35rem 0; vertical-align: top; }
+
+footer { padding: 1.5rem 1.25rem 3rem; font-size: 0.85rem; color: var(--ink-2); }
+footer p { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
+footer a { color: var(--ink-2); }
+
+/* Téléphone : une seule colonne */
+@media (max-width: 600px) {
+  html { font-size: 17px; }
+  .masthead { padding-top: 2rem; }
+  h1 { font-size: 2.1rem; }
+  h2 { grid-template-columns: 2rem 1fr; column-gap: 0.75rem; font-size: 1.25rem; }
+  h2 .num { margin-top: 0.52rem; }
+  section > :not(h2):not(.timeline):not(.skills) { margin-left: 0; }
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .timeline dt { text-align: left; font-size: 0.9rem; }
+  .timeline dd { margin-bottom: 0.7rem; }
+  .skills, .skills tbody, .skills tr { display: block; }
+  .skills th, .skills td { display: block; width: auto; text-align: left; padding: 0; }
+  .skills th { padding-top: 0.6rem; font-size: 0.9rem; }
+  nav { gap: 0.2rem 1.1rem; }
+  nav a { padding: 0.2rem 0; border-left: 0; }
+}
+
+/* Impression : la page devient un CV d'une ou deux feuilles */
+@media print {
+  @page { margin: 15mm; }
+  html { font-size: 10.5pt; }
+  nav, footer { display: none; }
+  .masthead { padding-top: 0; border-bottom: 1px solid var(--accent); }
+  section { padding-top: 0.4rem; }
+  .masthead, main { padding: 0; }
+  h2 { break-after: avoid; }
+  .project, .timeline, .skills tr { break-inside: avoid; }
+  a { color: var(--ink) !important; text-decoration: none; }
+  #contact a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: var(--ink-2); }
+}
