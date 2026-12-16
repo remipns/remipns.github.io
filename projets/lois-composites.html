@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modélisation des sinistres extrêmes · Rémi Poinas</title>
+  <meta name="description" content="Déterminer à partir de quel montant il devient pertinent de modéliser séparément les sinistres les plus coûteux.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  
+</head>
+<body id="haut">
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header class="wrap bar">
+  <a class="brand" href="../index.html#haut" aria-label="Rémi Poinas, accueil"><img src="../mark.svg" width="38" height="38" alt="">Rémi Poinas</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets">Projets</a>
+    <a href="../index.html#parcours">Parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+  </nav>
+  <a class="button contact" href="../index.html#contact">Me contacter <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap study" id="contenu">
+  <a class="more" href="../index.html#projets">← Tous les projets</a>
+  <p class="label">Recherche à l’I2M · Valeurs extrêmes · PELT</p>
+  <h1>Modélisation des sinistres extrêmes</h1>
+  <p class="lead">Déterminer à partir de quel montant il devient pertinent de modéliser séparément les sinistres les plus coûteux.</p>
+  <section>
+    <h2>Où placer le seuil ?</h2>
+    <p>En assurance, les petits sinistres sont nombreux et les pertes très élevées sont rares. Pendant mon alternance à l’Institut de Mathématiques de Marseille, j’ai étudié des lois composites pour représenter ces deux régimes dans un même modèle.</p>
+  </section>
+  <section>
+    <h2>Construire une distribution composite</h2>
+    <p>J’ai notamment étudié le raccordement d’une loi lognormale pour les montants courants et d’une loi de Pareto pour les pertes élevées. Le choix du seuil détermine quelles observations servent à estimer la queue de distribution. Un seuil trop haut laisse peu de données pour estimer les événements rares.</p>
+  </section>
+  <section>
+    <h2>Estimer le seuil en Python</h2>
+    <p>J’ai développé une procédure de détection de rupture avec l’algorithme PELT. Le critère BIC pénalise la complexité des modèles candidats. La validation croisée permet ensuite d’examiner leur comportement sur des observations écartées lors de l’ajustement.</p>
+  </section>
+  <section>
+    <h2>Étendre le modèle à plusieurs risques</h2>
+    <p>À deux dimensions, j’ai exploré la distance de Mahalanobis pour repérer les observations éloignées du centre en tenant compte de la covariance. J’ai également étudié des copules pour décrire la dépendance entre risques, notamment lorsqu’ils prennent ensemble des valeurs extrêmes.</p>
+  </section>
+  
+  <div class="actions">
+    <a class="button" href="../index.html#contact">Me contacter ↗</a>
+    <a class="more" href="score-defaut.html">Projet suivant →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <span>Rémi Poinas · Décembre 2026</span>
+  <a href="https://github.com/remipns/remipns.github.io">Code du site ↗</a>
+  <a href="#haut">Haut de page ↑</a>
+</footer>
+</body>
+</html>

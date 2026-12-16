@@ -1,26 +1,9 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valorisation d’options · Rémi Poinas</title>
-<link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0;url=options.html">
+  <title>Valorisation d’options · Rémi Poinas</title>
 </head>
-<body>
-<header class="masthead">
-  <p class="kicker"><a href="../index.html" style="color:inherit;text-decoration:none">← Retour au portfolio</a></p>
-  <h1>Valorisation d’options par Black-Scholes et Monte-Carlo</h1>
-  <p class="lead">Projet réalisé en 2026 en Python.</p>
-</header>
-<main>
-<section>
-  <h2><span class="num">1</span>Objectif</h2>
-  <p>Valoriser des options d’achat et de vente dans le cadre de Black-Scholes.</p>
-</section>
-<section>
-  <h2><span class="num">2</span>Méthode</h2>
-  <p>Comparer les prix analytiques aux estimations obtenues par simulation de Monte-Carlo.</p>
-</section>
-</main>
-<footer><p>Rémi Poinas · <a href="../index.html">Retour au portfolio</a></p></footer>
-</body>
+<body><a href="options.html">Valorisation d’options</a></body>
 </html>

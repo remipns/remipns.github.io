@@ -1,92 +1,153 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rémi Poinas · Mathématiques appliquées et finance</title>
-<meta name="description" content="Portfolio de Rémi Poinas, élève ingénieur à Centrale Méditerranée, spécialisé en statistiques, apprentissage statistique et finance.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rémi Poinas · Finance quantitative et modélisation du risque</title>
+  <meta name="description" content="Élève ingénieur à Centrale Méditerranée. Projets en finance quantitative, risque de crédit et actuariat. Stage de six mois à partir d’avril 2027.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="simulation.js" defer></script>
 </head>
-<body>
-<header class="masthead">
-  <p class="kicker">Centrale Méditerranée · option&nbsp;DDEFi · promotion 2027</p>
-  <h1>Rémi Poinas</h1>
-  <p class="lead">Élève ingénieur en dernière année à Centrale Méditerranée, je recherche un stage de fin d’études de six mois à partir de mars 2027. Je souhaite mobiliser mes compétences en probabilités, statistiques et Python en finance quantitative, modélisation du risque ou data science, idéalement à l’étranger.</p>
-  <nav>
+<body id="haut">
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header class="wrap bar">
+  <a class="brand" href="#haut" aria-label="Rémi Poinas, accueil"><img src="mark.svg" width="38" height="38" alt="">Rémi Poinas</a>
+  <nav aria-label="Navigation principale">
     <a href="#projets">Projets</a>
     <a href="#parcours">Parcours</a>
     <a href="#competences">Compétences</a>
-    <a href="cv/cv.pdf">CV (PDF)</a>
-    <a href="cv/CV_Remi_Poinas_International_EN.pdf">CV anglais (PDF)</a>
-    <a href="#engagement">Engagement</a>
-    <a href="#contact">Contact</a>
   </nav>
+  <a class="button contact" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
 </header>
+<main id="contenu">
+  <section class="wrap hero" aria-labelledby="titre">
+    <div>
+      <p class="label availability">Stage de 6 mois dès avril 2027</p>
+      <h1 id="titre">Rémi <em>Poinas</em></h1>
+      <p class="discipline">Finance quantitative &amp; modélisation du risque</p>
+      <p class="intro">Élève ingénieur en dernière année à <strong>Centrale Méditerranée</strong>, je travaille sur les risques extrêmes et la valorisation d’options. Je recherche un stage de fin d’études, idéalement à l’étranger.</p>
+      <div class="actions">
+        <a class="button primary" href="cv/cv.pdf">CV français <span aria-hidden="true">↓</span></a>
+        <a class="button" href="cv/CV_Remi_Poinas_International_EN.pdf" lang="en" hreflang="en">English CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure id="simulation" hidden>
+      <svg id="chart" viewBox="0 0 500 315" role="img" aria-label="Trajectoires simulées sur un an à partir d’une valeur de 100. Chaque courbe représente un scénario possible."></svg>
+      <figcaption>
+        <div><strong>Simulation de Monte-Carlo</strong><small id="status" aria-live="polite">32 trajectoires · 1 an</small></div>
+        <button type="button" id="replay">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17 9a7 7 0 1 0-1.6 5M17 3v6h-6"/></svg>
+          Relancer
+        </button>
+      </figcaption>
+    </figure>
+  </section>
 
-<main>
-<section id="projets">
-  <h2><span class="num">1</span>Projets</h2>
-  <p class="intro">Projets en finance quantitative et travaux de recherche en apprentissage statistique et modélisation actuarielle.</p>
+  <section id="projets" class="wrap block">
+    <div class="heading">
+      <h2>Projets &amp; recherche</h2>
+      <a class="more" href="https://github.com/remipns">Mon GitHub ↗</a>
+    </div>
+    <div class="grid">
+      <a class="project" href="projets/options.html">
+        <span class="label">Finance de marché</span>
+        <svg viewBox="0 0 146 80" aria-hidden="true"><path d="M4 71H72L141 4" stroke-dasharray="4 4"/><path d="M4 70C75 70 76 63 141 4"/><circle cx="72" cy="71" r="3"/></svg>
+        <h3>Valorisation d’options</h3>
+        <p>Comparer les prix de Black-Scholes à ceux obtenus par simulation de Monte-Carlo pour des options d’achat et de vente.</p>
+        <span class="base">Python · Monte-Carlo<span class="arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="project" href="projets/lois-composites.html">
+        <span class="label">Recherche à l’I2M</span>
+        <svg viewBox="0 0 146 80" aria-hidden="true"><path d="M4 72C18 72 22 5 38 5S55 49 81 59Q101 67 142 69"/><path d="M81 11V75" stroke-dasharray="4 4"/><circle cx="81" cy="59" r="3"/></svg>
+        <h3>Modélisation des sinistres extrêmes</h3>
+        <p>Déterminer à partir de quel montant il devient pertinent de modéliser séparément les sinistres les plus coûteux.</p>
+        <span class="base">Valeurs extrêmes · PELT<span class="arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="project" href="projets/score-defaut.html">
+        <span class="label">Risque de crédit</span>
+        <svg viewBox="0 0 146 80" aria-hidden="true"><path d="M5 72C45 72 43 7 73 7S101 72 141 72"/><path d="M5 72C52 72 69 29 98 29S120 72 141 72" stroke-dasharray="4 4"/><circle cx="89" cy="31" r="3"/></svg>
+        <h3>Prévision du défaut de paiement</h3>
+        <p>Estimer le risque de défaut le mois suivant à partir de l’historique de paiement de 30 000 clients.</p>
+        <span class="base">Classification · scikit-learn<span class="arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="project" href="projets/demarques-hm.html">
+        <span class="label">Aide à la décision</span>
+        <svg viewBox="0 0 146 80" aria-hidden="true"><path d="M5 67L25 48L42 61L65 22L83 38L99 12"/><path d="M99 12L119 29L141 4" stroke-dasharray="4 4"/><circle cx="99" cy="12" r="3"/></svg>
+        <h3>Prévision des ventes chez H&amp;M</h3>
+        <p>Comparer trois niveaux de remise sur les robes à partir des ventes prévues pour la semaine suivante.</p>
+        <span class="base">En cours · LightGBM<span class="arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
 
-  <article class="project">
-    <h3>Valorisation d’options par Black-Scholes et Monte-Carlo <span class="tag">finance quantitative</span></h3>
-    <p class="meta">2026 · Python</p>
-    <p>Valorisation d’options d’achat et de vente, puis comparaison des prix analytiques avec des estimations obtenues par simulation de Monte-Carlo.</p>
-    <p class="links"><a href="projets/score-defaut.html">Détails du projet</a></p>
-  </article>
+  <section id="parcours" class="wrap block split">
+    <h2>Parcours</h2>
+    <div>
+      <h3 class="label">Expérience</h3>
+      <dl>
+        <dt>Juin – juil. 2026</dt>
+        <dd><h4>Stage de recherche · I2M</h4>
+          <p>À l’Institut de Mathématiques de Marseille, j’ai étudié le lien entre le bonus-malus d’un assuré et sa probabilité de déclarer un sinistre. Après une revue de la littérature, j’ai mis en œuvre le Double Machine Learning et le Super Learner en Python sur des simulations puis sur les données d’assurance automobile <i>freMTPL2freq</i>.</p>
+        </dd>
+        <dt>2024 – 2026</dt>
+        <dd><h4>Alternance de recherche · I2M</h4>
+          <p>J’ai développé une méthode pour repérer le seuil entre sinistres courants et pertes extrêmes, puis étudié la dépendance entre plusieurs risques à l’aide de copules.</p>
+          <a class="more" href="projets/lois-composites.html">Lire l’étude sur les lois composites →</a>
+        </dd>
+        <dt>Juin – août 2025</dt>
+        <dd><h4>Stage ouvrier · RTM, Marseille</h4><p>Réception, inventaires et préparation de commandes au magasin central de La Rose.</p></dd>
+        <dt>Étés 2020 et 2022</dt>
+        <dd><h4>Travail saisonnier agricole · Société MARLHES, Véranne</h4></dd>
+      </dl>
+      <h3 class="label">Formation</h3>
+      <dl>
+        <dt>2024 – 2027</dt>
+        <dd><h4>Centrale Méditerranée · Marseille</h4>
+          <p>Cycle ingénieur, spécialisation <span lang="en">Data and Decision-Making in Economics and Finance</span> (DDEFi), option calcul stochastique. Bachelor obtenu au cours du cursus. Diplôme d’ingénieur prévu en 2027.</p>
+        </dd>
+        <dt>2022 – 2024</dt>
+        <dd><h4>Aux Lazaristes LaSalle · Lyon</h4><p>Classes préparatoires scientifiques PTSI puis PT.</p></dd>
+        <dt>2022</dt>
+        <dd><h4>Lycée Saint-Denis · Annonay</h4><p>Baccalauréat mention Très bien, option mathématiques expertes.</p></dd>
+      </dl>
+    </div>
+  </section>
 
-  <article class="project">
-    <h3>Optimisation des démarques hebdomadaires chez H&amp;M <span class="tag">aide à la décision</span></h3>
-    <p class="meta">Projet d’équipe · en cours · catégorie « Dresses »</p>
-    <p>Prévoir les ventes de robes pour la semaine suivante et comparer trois décisions — aucune remise, 15&nbsp;% ou 30&nbsp;% — afin d’écouler les stocks sans réduire inutilement la marge. Ma contribution porte sur les modèles de prévision, de la référence naïve à la régression et au boosting.</p>
-    <p class="links"><a href="https://github.com/remipns/PROJET_DATA_DDEFI_001">Dépôt GitHub</a> · <a href="projets/demarques-hm.html">Description du projet</a></p>
-  </article>
-</section>
+  <section id="competences" class="wrap block split">
+    <h2>Compétences</h2>
+    <dl>
+      <dt>Finance</dt><dd>Valorisation d’options, risque de crédit, gestion des risques, finance d’entreprise.</dd>
+      <dt>Statistiques</dt><dd>Probabilités, tests, séries temporelles (ARMA, ARIMA), valeurs extrêmes et copules.</dd>
+      <dt>Apprentissage</dt><dd>Régression, classification, boosting, sélection de modèles et validation croisée.</dd>
+      <dt>Programmation</dt><dd>Python (NumPy, pandas, SciPy, scikit-learn, Matplotlib), MATLAB/Simulink, VBA, SQL. Notions de R et JavaScript.</dd>
+      <dt>Outils</dt><dd>Git, GitHub, Excel, Word et LaTeX. MOOC en gestion de projet.</dd>
+      <dt>Langues</dt><dd>Français natif, anglais professionnel, espagnol et japonais débutants.</dd>
+    </dl>
+  </section>
 
-<section id="parcours">
-  <h2><span class="num">2</span>Expérience et formation</h2>
-  <h3>Expérience</h3>
-  <dl class="timeline">
-    <dt>Juin–juillet 2026</dt><dd><b>Stage de recherche · Institut de Mathématiques de Marseille (I2M)</b>. Revue bibliographique et implémentation en Python de méthodes de Double Machine Learning et de Super Learner. Étude sur données simulées, puis application à des données d’assurance automobile pour analyser le lien entre le bonus-malus et la probabilité de sinistre, en tenant compte des caractéristiques des assurés.</dd>
-    <dt>2024–2026</dt><dd><b>Alternance de recherche · I2M</b>. Modélisation actuarielle par distributions composites pour distinguer les sinistres courants des pertes rares ou sévères. Développement en Python d’une méthode de détection de seuil entre régimes et de sélection de distributions, avec PELT, critères pénalisés et validation croisée.</dd>
-    <dt>Juin–août 2025</dt><dd><b>Magasinier · RTM, Marseille</b>. Réception de marchandises, inventaires, gestion du stock de pièces détachées et préparation de commandes.</dd>
-    <dt>Été 2020 et 2022</dt><dd><b>Travail saisonnier agricole · Société MARLHES, Véranne</b>.</dd>
-  </dl>
-  <h3>Formation</h3>
-  <dl class="timeline">
-    <dt>2024–2027</dt><dd><b>Centrale Méditerranée, Marseille</b>. Diplôme d’ingénieur, spécialisation Data and Decision-Making in Economics and Finance (DDEFi) ; option en calcul stochastique. Diplôme prévu en 2027.</dd>
-    <dt>2022–2024</dt><dd><b>Aux Lazaristes LaSalle, Lyon</b>. Classes préparatoires PTSI/PT.</dd>
-    <dt>2022</dt><dd><b>Lycée Saint-Denis, Annonay</b>. Baccalauréat avec mention Très Bien, spécialités mathématiques, physique et sciences de l’ingénieur.</dd>
-  </dl>
-</section>
+  <section id="engagement" class="wrap block split">
+    <h2>Engagements</h2>
+    <div><p>Coprésident de Boule&amp;Bill, le club de pétanque de Centrale Méditerranée, et trésorier d’une association culturelle de jeunesse.</p>
+    <p>En dehors de l’école, je pratique le football, le golf et la musculation.</p></div>
+  </section>
 
-<section id="competences">
-  <h2><span class="num">3</span>Compétences</h2>
-  <table class="skills">
-    <tr><th>Mathématiques et statistiques</th><td>Probabilités, estimation et tests, modélisation statistique, théorie des valeurs extrêmes</td></tr>
-    <tr><th>Apprentissage statistique</th><td>Régression, sélection de modèles, validation croisée, Double Machine Learning</td></tr>
-    <tr><th>Programmation</th><td>Python (NumPy, SciPy, Matplotlib), MATLAB/Simulink, VBA, SQL ; notions de R et JavaScript</td></tr>
-    <tr><th>Outils</th><td>Excel, Word, LaTeX ; MOOC en gestion de projet</td></tr>
-    <tr><th>Langues</th><td>Français (natif), anglais (usage professionnel), espagnol et japonais (débutant)</td></tr>
-  </table>
-</section>
-
-<section id="engagement">
-  <h2><span class="num">4</span>Engagement</h2>
-  <dl class="timeline">
-    <dt>Association culturelle</dt><dd><b>Trésorier</b> d’une association culturelle de jeunesse.</dd>
-    <dt>Centrale Méditerranée</dt><dd><b>Co-président</b> de Boule&amp;Bill, le club de pétanque de l’école.</dd>
-  </dl>
-</section>
-
-<section id="contact">
-  <h2><span class="num">5</span>Contact</h2>
-  <p><a href="mailto:remi.poinas@centrale-med.fr">remi.poinas@centrale-med.fr</a> · <a href="https://www.linkedin.com/in/remi-poinas-041a1b32a/">LinkedIn</a></p>
-</section>
+  <section id="contact">
+    <div class="wrap split">
+      <h2>Contact</h2>
+      <div>
+        <p>Disponible pour un stage de six mois à partir d’avril 2027.</p>
+        <a class="email" href="mailto:remi.poinas@centrale-med.fr">remi.poinas@centrale-med.fr ↗</a>
+        <div class="actions"><a href="https://www.linkedin.com/in/remi-poinas-041a1b32a/">LinkedIn ↗</a><a href="https://github.com/remipns">GitHub ↗</a></div>
+      </div>
+    </div>
+  </section>
 </main>
-
-<footer>
-  <p>Rémi Poinas · mis à jour en décembre 2026 · <a href="https://github.com/remipns/poinas_remi_repository">source de cette page</a></p>
+<footer class="wrap">
+  <span>Rémi Poinas · Décembre 2026</span>
+  <a href="https://github.com/remipns/remipns.github.io">Code du site ↗</a>
+  <a href="#haut">Haut de page ↑</a>
 </footer>
 </body>
 </html>

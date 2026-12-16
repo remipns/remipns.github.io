@@ -1,40 +1,57 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Optimisation des démarques chez H&amp;M · Rémi Poinas</title>
-<link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prévision des ventes chez H&amp;M · Rémi Poinas</title>
+  <meta name="description" content="Comparer trois niveaux de remise sur les robes à partir des ventes prévues pour la semaine suivante.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  
 </head>
-<body>
-<header class="masthead">
-  <p class="kicker"><a href="../index.html" style="color:inherit;text-decoration:none">← Retour au portfolio</a></p>
-  <h1>Optimisation des démarques hebdomadaires chez H&amp;M</h1>
-  <p class="lead">Projet d’équipe en cours : utiliser la prévision des ventes pour éclairer les décisions de remise sur la catégorie « Dresses ».</p>
+<body id="haut">
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header class="wrap bar">
+  <a class="brand" href="../index.html#haut" aria-label="Rémi Poinas, accueil"><img src="../mark.svg" width="38" height="38" alt="">Rémi Poinas</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets">Projets</a>
+    <a href="../index.html#parcours">Parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+  </nav>
+  <a class="button contact" href="../index.html#contact">Me contacter <span aria-hidden="true">↗</span></a>
 </header>
-<main>
-<section>
-  <h2><span class="num">1</span>La décision</h2>
-  <p>Chaque semaine, l’équipe merchandising doit choisir, pour chaque article, entre aucune remise, une démarque de 15&nbsp;% ou une démarque de 30&nbsp;%. L’objectif est d’écouler les stocks sans accorder de remise aux articles qui se seraient vendus au prix actuel.</p>
-</section>
-<section>
-  <h2><span class="num">2</span>L’approche</h2>
-  <p>Le projet prévoit de comparer trois niveaux de modélisation des ventes de la semaine suivante : une référence naïve fondée sur les ventes récentes, une régression linéaire, puis un modèle de boosting LightGBM. En faisant varier le taux de remise dans les entrées, on estime les ventes et la marge pour chacune des trois décisions.</p>
-</section>
-<section>
-  <h2><span class="num">3</span>Évaluation</h2>
-  <p>Les prévisions sont évaluées par l’erreur absolue moyenne (MAE). La mesure métier est la marge hebdomadaire estimée, comparée à la règle de référence du cahier des charges : démarquer de 30&nbsp;% les articles en promotion depuis plus de huit semaines. L’évaluation utilise un découpage chronologique afin de ne pas entraîner les modèles sur des informations futures.</p>
-</section>
-<section>
-  <h2><span class="num">4</span>Hypothèses et garde-fous</h2>
-  <p>Le coût d’achat est estimé à 40&nbsp;% du prix initial. Les ruptures de stock et les retours ne sont pas observés dans les données utilisées ; les résultats doivent donc être interprétés en tenant compte de ces limites. Aucune donnée client n’est utilisée, et la recommandation reste une aide à la décision : le choix final appartient au responsable merchandising.</p>
-</section>
-<section>
-  <h2><span class="num">5</span>Ma contribution</h2>
-  <p>Je suis responsable de la modélisation : construire la référence naïve, la régression linéaire, puis le modèle de boosting, et les comparer dans le cadre d’évaluation du projet.</p>
-  <p class="links"><a href="https://github.com/remipns/PROJET_DATA_DDEFI_001">Voir le dépôt du projet sur GitHub</a></p>
-</section>
+<main class="wrap study" id="contenu">
+  <a class="more" href="../index.html#projets">← Tous les projets</a>
+  <p class="label">Aide à la décision · En cours · LightGBM</p>
+  <h1>Prévision des ventes chez H&amp;M</h1>
+  <p class="lead">Comparer trois niveaux de remise sur les robes à partir des ventes prévues pour la semaine suivante.</p>
+  <section>
+    <h2>La décision hebdomadaire</h2>
+    <p>Dans ce projet d’équipe en cours, nous étudions la catégorie « Dresses » sur des données H&amp;M. Chaque semaine, il faut choisir entre le prix initial, une remise de 15 % et une remise de 30 %. L’enjeu est d’écouler les stocks en préservant la marge sur les articles qui se seraient vendus au prix initial.</p>
+  </section>
+  <section>
+    <h2>Ma contribution</h2>
+    <p>Je suis chargé de la prévision des ventes à une semaine. Je compare une référence naïve fondée sur les ventes récentes, une régression linéaire et un modèle de boosting LightGBM. L’objectif est d’estimer les ventes et la marge pour chacun des trois niveaux de remise.</p>
+  </section>
+  <section>
+    <h2>Évaluation</h2>
+    <p>Le protocole prévoit un découpage chronologique et mesure l’erreur absolue moyenne des prévisions. Nous comparons aussi la marge hebdomadaire estimée à celle d’une règle simple qui applique une remise de 30 % après huit semaines de promotion.</p>
+  </section>
+  <section>
+    <h2>Limites</h2>
+    <p>Le coût d’achat est fixé par hypothèse à 40 % du prix initial. Les ruptures de stock et les retours ne sont pas observés. Une association entre remise et ventes ne suffit donc pas à établir l’effet causal de la promotion. Aucune donnée client n’est utilisée. La décision finale revient au responsable merchandising.</p>
+  </section>
+  <a class="more" href="https://github.com/remipns/PROJET_DATA_DDEFI_001">Dépôt du projet sur GitHub ↗</a>
+  <div class="actions">
+    <a class="button" href="../index.html#contact">Me contacter ↗</a>
+    <a class="more" href="options.html">Projet suivant →</a>
+  </div>
 </main>
-<footer><p>Rémi Poinas · <a href="../index.html">Retour au portfolio</a></p></footer>
+<footer class="wrap">
+  <span>Rémi Poinas · Décembre 2026</span>
+  <a href="https://github.com/remipns/remipns.github.io">Code du site ↗</a>
+  <a href="#haut">Haut de page ↑</a>
+</footer>
 </body>
 </html>

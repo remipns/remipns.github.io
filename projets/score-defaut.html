@@ -1,26 +1,57 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valorisation d’options · Rémi Poinas</title>
-<link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prévision du défaut de paiement · Rémi Poinas</title>
+  <meta name="description" content="Estimer le risque de défaut le mois suivant à partir de l’historique de paiement de 30 000 clients.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  
 </head>
-<body>
-<header class="masthead">
-  <p class="kicker"><a href="../index.html" style="color:inherit;text-decoration:none">← Retour au portfolio</a></p>
-  <h1>Valorisation d’options par Black-Scholes et Monte-Carlo</h1>
-  <p class="lead">Projet réalisé en 2026 en Python.</p>
+<body id="haut">
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header class="wrap bar">
+  <a class="brand" href="../index.html#haut" aria-label="Rémi Poinas, accueil"><img src="../mark.svg" width="38" height="38" alt="">Rémi Poinas</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets">Projets</a>
+    <a href="../index.html#parcours">Parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+  </nav>
+  <a class="button contact" href="../index.html#contact">Me contacter <span aria-hidden="true">↗</span></a>
 </header>
-<main>
-<section>
-  <h2><span class="num">1</span>Objectif</h2>
-  <p>Valoriser des options d’achat et de vente dans le cadre de Black-Scholes.</p>
-</section>
-<section>
-  <h2><span class="num">2</span>Méthode</h2>
-  <p>Comparer les prix analytiques aux estimations obtenues par simulation de Monte-Carlo.</p>
-</section>
+<main class="wrap study" id="contenu">
+  <a class="more" href="../index.html#projets">← Tous les projets</a>
+  <p class="label">Risque de crédit · Classification · scikit-learn</p>
+  <h1>Prévision du défaut de paiement</h1>
+  <p class="lead">Estimer le risque de défaut le mois suivant à partir de l’historique de paiement de 30 000 clients.</p>
+  <section>
+    <h2>Le problème</h2>
+    <p>Dans ce projet d’équipe à Centrale Méditerranée, nous étudions un échantillon de 30 000 clients issu du jeu de données UCI sur le défaut de paiement par carte de crédit. L’objectif est de classer les dossiers selon le risque de défaut le mois suivant.</p>
+  </section>
+  <section>
+    <h2>Construire et comparer les scores</h2>
+    <p>Nous comparons une régression logistique à un modèle de gradient boosting. La première fournit un point de comparaison simple. Le second permet de représenter des relations non linéaires entre l’historique des paiements, les montants facturés et le risque estimé.</p>
+  </section>
+  <section>
+    <h2>Vérifier la robustesse</h2>
+    <p>Le prétraitement des données fait partie du processus de validation. À chaque découpage, les transformations sont ajustées sur les seules données d’entraînement. Cette précaution évite d’utiliser indirectement les informations de l’échantillon de validation.</p>
+  </section>
+  <section>
+    <h2>Du score à la décision</h2>
+    <p>Un score classe les dossiers. Pour déclencher une alerte, il faut aussi choisir un seuil. L’abaisser permet de repérer davantage de défauts, au prix d’un nombre potentiellement plus élevé de fausses alertes. Le choix dépend du coût de ces deux types d’erreur.</p>
+  </section>
+  
+  <div class="actions">
+    <a class="button" href="../index.html#contact">Me contacter ↗</a>
+    <a class="more" href="demarques-hm.html">Projet suivant →</a>
+  </div>
 </main>
-<footer><p>Rémi Poinas · <a href="../index.html">Retour au portfolio</a></p></footer>
+<footer class="wrap">
+  <span>Rémi Poinas · Décembre 2026</span>
+  <a href="https://github.com/remipns/remipns.github.io">Code du site ↗</a>
+  <a href="#haut">Haut de page ↑</a>
+</footer>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valorisation d’options · Rémi Poinas</title>
+  <meta name="description" content="Comparer les prix de Black-Scholes à ceux obtenus par simulation de Monte-Carlo pour des options d’achat et de vente.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  
+</head>
+<body id="haut">
+<a href="#contenu" class="skip">Aller au contenu</a>
+<header class="wrap bar">
+  <a class="brand" href="../index.html#haut" aria-label="Rémi Poinas, accueil"><img src="../mark.svg" width="38" height="38" alt="">Rémi Poinas</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets">Projets</a>
+    <a href="../index.html#parcours">Parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+  </nav>
+  <a class="button contact" href="../index.html#contact">Me contacter <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap study" id="contenu">
+  <a class="more" href="../index.html#projets">← Tous les projets</a>
+  <p class="label">Finance de marché · Python · Monte-Carlo</p>
+  <h1>Valorisation d’options</h1>
+  <p class="lead">Comparer les prix de Black-Scholes à ceux obtenus par simulation de Monte-Carlo pour des options d’achat et de vente.</p>
+  <section>
+    <h2>Deux approches pour un même prix</h2>
+    <p>J’ai comparé en Python deux façons de valoriser des options européennes. La première applique les formules de Black-Scholes. La seconde simule le cours du sous-jacent à l’échéance et calcule la moyenne actualisée des paiements obtenus.</p>
+  </section>
+  <section>
+    <h2>Du cours au paiement</h2>
+    <p>Prenons une option d’achat au prix d’exercice de 100 €. Si le cours termine à 115 €, le paiement est de 15 €. À 90 €, il est nul. Pour une option de vente de même prix d’exercice, les paiements sont respectivement de 0 € et de 10 €. Ces montants illustrent le paiement à l’échéance, avant déduction du prix de l’option.</p>
+  </section>
+  <section>
+    <h2>Comment lire l’écart entre les méthodes ?</h2>
+    <p>À paramètres identiques, la formule analytique sert de référence. L’estimation de Monte-Carlo varie avec l’échantillon simulé. Pour diviser son erreur type par deux, il faut multiplier par quatre le nombre de simulations indépendantes.</p>
+  </section>
+  <section>
+    <h2>La simulation de l’accueil</h2>
+    <p>Le graphique de l’accueil illustre le mouvement brownien géométrique avec 32 trajectoires, une valeur initiale de 100, une dérive annuelle de 4 % et une volatilité de 20 %. La courbe orange permet de suivre un scénario parmi les autres. Ces paramètres sont fictifs. Le graphique illustre la dispersion des trajectoires et ne calcule aucun prix d’option.</p>
+  </section>
+  <a class="more" href="../index.html#simulation">Relancer la simulation sur l’accueil →</a>
+  <div class="actions">
+    <a class="button" href="../index.html#contact">Me contacter ↗</a>
+    <a class="more" href="lois-composites.html">Projet suivant →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <span>Rémi Poinas · Décembre 2026</span>
+  <a href="https://github.com/remipns/remipns.github.io">Code du site ↗</a>
+  <a href="#haut">Haut de page ↑</a>
+</footer>
+</body>
+</html>
